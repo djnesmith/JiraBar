@@ -132,9 +132,9 @@ Clicking a status header copies its ticket keys; modifier keys choose the format
 - Files: `AppDelegate.swift`
 - Check: tests `StatusCopyFormatTests`, `StatusHeaderCopyTests`, `IssueKeyListTests`.
 
-A transition Jira accepts copies the ticket key (single, prompt dialog and Move Multiple Issues, where the last moved key wins); a refused one leaves the clipboard alone. Wired once, in `JiraClient.transitionIssue`.
+A transition Jira accepts copies the ticket key; a refused one leaves the clipboard alone. Move Multiple Issues copies every accepted key once at the end, space-separated in move order, and nothing if none moved. Both go through `JiraClient.copyMovedKeys`.
 
-- Files: `JiraClient.swift` (`copyingKeyOnSuccess`), `AppDelegate.swift` (`putOnClipboard`)
+- Files: `JiraClient.swift` (`copyingKeyOnSuccess`, `copyMovedKeys`), `BulkMoveDialog.swift`, `AppDelegate.swift` (`putOnClipboard`)
 - Check: test `CopyKeyOnTransitionTests`.
 
 ## 16. Refresh and status signals

@@ -1131,6 +1131,7 @@ struct BulkMoveDialog: View {
 
         func processNext() {
             if index >= keys.count {
+                JiraClient.copyMovedKeys(successfulKeys)
                 onSubmit(successfulKeys, sharedUsers, failures, shouldMirror, prActions)
                 return
             }
@@ -1147,7 +1148,8 @@ struct BulkMoveDialog: View {
                 issueKey: key,
                 to: target.id,
                 comment: effectiveComment,
-                fieldUpdates: updates
+                fieldUpdates: updates,
+                copyKey: false
             ) { result in
                 DispatchQueue.main.async {
                     switch result {

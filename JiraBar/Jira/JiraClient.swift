@@ -363,11 +363,13 @@ public class JiraClient {
         to transitionId: String,
         comment: String?,
         fieldUpdates: [TransitionFieldUpdate],
+        copyKey: Bool = true,
         completion: @escaping (TransitionResult) -> Void
     ) {
-        // Wrapped here, not at the callers: the menu click, the prompt dialog and bulk move all
-        // come through this method, so each gets the copy without carrying its own.
-        let completion = JiraClient.copyingKeyOnSuccess(issueKey: issueKey, then: completion)
+        // Wrapped here, not at the callers: the menu click and the prompt dialog both come through
+        // this method. Bulk move passes `copyKey: false` and copies the whole batch once at the end,
+        // so a per-ticket copy never overwrites it.
+        let completion = JiraClient.copyingKeyOnSuccess(issueKey: issueKey, copy: copyKey, then: completion)
 
         // Build the fields payload once. We send it via a separate PUT to /issue/{key}
         // because Jira's transitions endpoint rejects fields that aren't on the workflow's
@@ -425,18 +427,29 @@ public class JiraClient {
     }
 
     /// Puts the ticket key on the pasteboard once Jira accepts the move, then calls `then`.
-    /// A refused move leaves the pasteboard alone.
+    /// A refused move, or `copy: false`, leaves the pasteboard alone.
     static func copyingKeyOnSuccess(
         issueKey: String,
+        copy: Bool = true,
         pasteboard: NSPasteboard = .general,
         then completion: @escaping (TransitionResult) -> Void
     ) -> (TransitionResult) -> Void {
         { result in
-            if case .success = result {
-                AppDelegate.putOnClipboard(issueKey, on: pasteboard)
+            if copy, case .success = result {
+                copyMovedKeys([issueKey], pasteboard: pasteboard)
             }
             completion(result)
         }
+    }
+
+    /// The one place a transition writes the pasteboard: the keys Jira accepted, space-separated in
+    /// the order they moved. Nothing moved leaves the pasteboard alone.
+    static func copyMovedKeys(_ keys: [String], pasteboard: NSPasteboard = .general) {
+        guard !keys.isEmpty else { return }
+        AppDelegate.putOnClipboard(
+            keys.joined(separator: AppDelegate.StatusCopyFormat.keysSpaced.separator),
+            on: pasteboard
+        )
     }
 
     private func performTransition(
