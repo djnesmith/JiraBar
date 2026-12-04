@@ -2300,9 +2300,9 @@ extension AppDelegate {
     }
 
     /// The one place anything in the app writes the pasteboard.
-    static func putOnClipboard(_ text: String) {
-        NSPasteboard.general.clearContents()
-        NSPasteboard.general.setString(text, forType: .string)
+    static func putOnClipboard(_ text: String, on pasteboard: NSPasteboard = .general) {
+        pasteboard.clearContents()
+        pasteboard.setString(text, forType: .string)
     }
 
     /// The browser URL for a ticket. The only construction of it — `baseUrl` already resolves Cloud

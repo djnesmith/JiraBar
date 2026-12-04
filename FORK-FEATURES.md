@@ -132,6 +132,11 @@ Clicking a status header copies its ticket keys; modifier keys choose the format
 - Files: `AppDelegate.swift`
 - Check: tests `StatusCopyFormatTests`, `StatusHeaderCopyTests`, `IssueKeyListTests`.
 
+A transition Jira accepts copies the ticket key (single, prompt dialog and Move Multiple Issues, where the last moved key wins); a refused one leaves the clipboard alone. Wired once, in `JiraClient.transitionIssue`.
+
+- Files: `JiraClient.swift` (`copyingKeyOnSuccess`), `AppDelegate.swift` (`putOnClipboard`)
+- Check: test `CopyKeyOnTransitionTests`.
+
 ## 16. Refresh and status signals
 
 `notifyutil -p com.dnesmith.jirabar.refresh` refreshes at once, then again at 3s and 20s; a moved ticket shows without Refresh; ✕ instead of a count when Jira is unreachable; notifications name the ticket.

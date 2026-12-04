@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 import Alamofire
 import Defaults
@@ -364,6 +365,10 @@ public class JiraClient {
         fieldUpdates: [TransitionFieldUpdate],
         completion: @escaping (TransitionResult) -> Void
     ) {
+        // Wrapped here, not at the callers: the menu click, the prompt dialog and bulk move all
+        // come through this method, so each gets the copy without carrying its own.
+        let completion = JiraClient.copyingKeyOnSuccess(issueKey: issueKey, then: completion)
+
         // Build the fields payload once. We send it via a separate PUT to /issue/{key}
         // because Jira's transitions endpoint rejects fields that aren't on the workflow's
         // transition screen ("Field X cannot be set. It is not on the appropriate screen, or unknown.").
@@ -416,6 +421,21 @@ public class JiraClient {
                     completion(.failed(message: message, fieldsAlreadyWritten: false))
                 }
             }
+        }
+    }
+
+    /// Puts the ticket key on the pasteboard once Jira accepts the move, then calls `then`.
+    /// A refused move leaves the pasteboard alone.
+    static func copyingKeyOnSuccess(
+        issueKey: String,
+        pasteboard: NSPasteboard = .general,
+        then completion: @escaping (TransitionResult) -> Void
+    ) -> (TransitionResult) -> Void {
+        { result in
+            if case .success = result {
+                AppDelegate.putOnClipboard(issueKey, on: pasteboard)
+            }
+            completion(result)
         }
     }
 
