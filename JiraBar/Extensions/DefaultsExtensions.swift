@@ -171,6 +171,10 @@ extension Defaults.Keys {
     /// The key name predates the section's rename from "My PRs" and is deliberately unchanged:
     /// renaming it would orphan the stored value and silently reset the user's preference.
     static let showMyPRsSection = Key<Bool>("showMyPRsSection", default: true)
+
+    /// How solid the dropdown menus' background is: 0 leaves macOS's glass as it is, 1 is fully
+    /// solid. See `MenuBackdropInstaller`.
+    static let menuSolidity = Key<Double>("menuSolidity", default: 0)
 }
 
 extension KeychainKeys {

@@ -176,3 +176,10 @@ README covers every fork feature; AGENTS.md has the test command, log-reading an
 - Commits: `e5c3e70`, `d1ec70e`, `7fb30c8`, `ffff97e`
 - Files: `README.md`, `AGENTS.md`, `.gitignore`
 - Check: README still has the "PR actions from a transition" and "TODO section" headings after the merge.
+
+## 21. Menu background slider
+
+Preferences > Menu Background: Glass to Solid. At 0 (the default) the menu is macOS's glass, untouched. Above 0 a gray fill sits under the menu items of every open menu, rounded to the glass's corner radius; the grays (#2B2B2B dark, #F1F1F1 light) sit inside the glass range the §14 colors are tested against. macOS 26 and later; it reaches into AppKit's private menu window (`NSPopupMenuWindow`) and does nothing, logging once, if that changes.
+
+- Files: `JiraBar/Extensions/MenuBackground.swift`, `DefaultsExtensions.swift` (`menuSolidity`), `SettingsBackup.swift`, `PreferencesView.swift`, `AppDelegate.swift`
+- Check: tests `MenuSolidityTests`, `MenuBackdropInstallerTests` (opens a real menu in the test host). Slider at Solid: the dropdown hides what is behind it.

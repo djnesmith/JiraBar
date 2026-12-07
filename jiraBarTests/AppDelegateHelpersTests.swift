@@ -58,11 +58,11 @@ private func compositedColor(_ color: NSColor, over background: [CGFloat], _ app
 /// light menu is lightest over a pale one. The single values that stood here, #1E1E1E dark and white
 /// light, describe the opaque menu that came before and sit outside the range, so everything measured
 /// against them scored better than it can draw.
-private let darkMenuRange: [[CGFloat]] = [
+let darkMenuRange: [[CGFloat]] = [
     [0x2B / 255.0, 0x2B / 255.0, 0x2B / 255.0],
     [0x7B / 255.0, 0x7B / 255.0, 0x7B / 255.0],
 ]
-private let lightMenuRange: [[CGFloat]] = [
+let lightMenuRange: [[CGFloat]] = [
     [0xF1 / 255.0, 0xF1 / 255.0, 0xF1 / 255.0],
     [0xBF / 255.0, 0xBF / 255.0, 0xBF / 255.0],
 ]

@@ -31,6 +31,13 @@ struct PreferencesView: View {
 
                     Divider()
 
+                    MenuBackgroundSection()
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal)
+                        .padding(.vertical, 12)
+
+                    Divider()
+
                     StatusOrderSection()
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.horizontal)
@@ -347,6 +354,34 @@ private struct QuerySection: View {
             Text("30 minutes").tag(30)
         }
         .frame(width: 200)
+    }
+}
+
+// MARK: - Menu Background
+
+private struct MenuBackgroundSection: View {
+    @Default(.menuSolidity) var solidity
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Menu Background").font(.headline)
+            HStack {
+                Slider(value: $solidity, in: 0...1, step: 0.05) {
+                    EmptyView()
+                } minimumValueLabel: {
+                    Text("Glass")
+                } maximumValueLabel: {
+                    Text("Solid")
+                }
+                Text("\(Int((MenuSolidity.clamped(solidity) * 100).rounded()))%")
+                    .monospacedDigit()
+                    .frame(width: 44, alignment: .trailing)
+            }
+            Text("How see-through the dropdown menu is. Glass is the macOS default; Solid hides what is behind the menu. Applies the next time a menu opens. macOS 26 and later.")
+                .font(.footnote)
+                .foregroundColor(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
     }
 }
 

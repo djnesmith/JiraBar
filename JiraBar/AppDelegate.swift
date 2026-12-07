@@ -222,6 +222,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     var timer: Timer? = nil
 
+    /// Draws the Menu Background setting under every open menu — see `MenuBackdropInstaller`.
+    private let menuBackdrop = MenuBackdropInstaller(solidity: { Defaults[.menuSolidity] })
+
     /// Refreshes again after one of JiraBar's own writes — see `refreshAfterWrite`. Built lazily
     /// because its `isBusy` closure reads `self`.
     private lazy var catchUpSchedule = CatchUpRefreshSchedule(
@@ -310,6 +313,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         statusButton.imageHugsTitle = true
         
         statusBarItem.menu = menu
+        menuBackdrop.start()
 
         scheduleRefreshTimer()
         registerExternalRefreshObserver()

@@ -40,6 +40,7 @@ struct AppSettings: Codable {
     var recentlySeenMaxResults: String?
     var recentlyApprovedMaxResults: String?
     var showRecentlyApprovedSection: Bool?
+    var menuSolidity: Double?
 
     // Lists
     /// Legacy pre-statusDisplay key. Kept so older backup files still decode; no longer
@@ -82,6 +83,7 @@ struct AppSettings: Codable {
             recentlySeenMaxResults: Defaults[.recentlySeenMaxResults],
             recentlyApprovedMaxResults: Defaults[.recentlyApprovedMaxResults],
             showRecentlyApprovedSection: Defaults[.showRecentlyApprovedSection],
+            menuSolidity: Defaults[.menuSolidity],
             statusOrder: nil,
             statusDisplay: Defaults[.statusDisplay],
             userFieldShortcuts: Defaults[.userFieldShortcuts],
@@ -119,6 +121,7 @@ struct AppSettings: Codable {
         if let value = recentlySeenMaxResults { Defaults[.recentlySeenMaxResults] = value }
         if let value = recentlyApprovedMaxResults { Defaults[.recentlyApprovedMaxResults] = value }
         if let value = showRecentlyApprovedSection { Defaults[.showRecentlyApprovedSection] = value }
+        if let value = menuSolidity { Defaults[.menuSolidity] = Double(MenuSolidity.clamped(value)) }
         if let value = statusDisplay { Defaults[.statusDisplay] = value }
         // Older backup files carry the legacy statusOrder list — convert it the same way the
         // launch migration does, and only when the file didn't bring its own statusDisplay.
