@@ -73,6 +73,9 @@ final class MenuBackdropInstallerTests: XCTestCase {
     }
 
     func testBackdropLandsUnderTheItemsAndLeavesAtZero() throws {
+        #if !compiler(>=6.2)
+        throw XCTSkip("NSGlassEffectView needs the macOS 26 SDK (Xcode 26)")
+        #else
         guard #available(macOS 26.0, *) else { throw XCTSkip("menus are glass only from macOS 26") }
         let id = "test.menuBackdrop"
         var solidity = 0.6
@@ -125,6 +128,7 @@ final class MenuBackdropInstallerTests: XCTestCase {
         XCTAssertTrue(seen.fillsContent)
         XCTAssertEqual(seen.backdropsAfterRepeat, 1, "a second update must not stack a second fill")
         XCTAssertEqual(seen.backdropsAtZero, 0, "0 must be today's glass, untouched")
+        #endif
     }
 
     func testLeavesOtherWindowsAndShapesAlone() {

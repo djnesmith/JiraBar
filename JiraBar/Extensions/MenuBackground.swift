@@ -106,14 +106,19 @@ final class MenuBackdropInstaller {
 
     /// The corner radius of the glass drawn behind `menuWindow`: the `NSGlassEffectView` whose
     /// on-screen rect is exactly the menu window's frame.
+    ///
+    /// `NSGlassEffectView` is only in the macOS 26 SDK (Xcode 26, Swift 6.2); CI builds with Xcode 16.4.
+    /// Built with an older SDK there is no glass to match, so the menu is left alone.
     @available(macOS 26.0, *)
     private func glassCornerRadius(matching menuWindow: NSWindow) -> CGFloat? {
+        #if compiler(>=6.2)
         for window in NSApp.windows where window !== menuWindow {
             guard let glass = window.contentView as? NSGlassEffectView else { continue }
             if window.convertToScreen(glass.convert(glass.bounds, to: nil)) == menuWindow.frame {
                 return glass.cornerRadius
             }
         }
+        #endif
         return nil
     }
 
